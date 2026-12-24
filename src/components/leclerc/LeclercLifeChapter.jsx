@@ -281,13 +281,20 @@ export function LeclercLifeChapter({ onModalToggle }) {
     };
   }, []);
 
-  // Subtle interactive 3D pointer tilt on desktop cards
+  // Subtle interactive 3D pointer tilt + cursor-tracked glare on desktop cards (19-card-tilt)
   const handleCardMove = (e) => {
-    if (isMobileViewport()) return;
+    if (isMobileViewport() || prefersReducedMotion()) return;
     const card = e.currentTarget;
     const rect = card.getBoundingClientRect();
+    const px = ((e.clientX - rect.left) / rect.width) * 100;
+    const py = ((e.clientY - rect.top) / rect.height) * 100;
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
+
+    card.classList.add('is-hover');
+    card.style.setProperty('--tilt-gx', `${px.toFixed(1)}%`);
+    card.style.setProperty('--tilt-gy', `${py.toFixed(1)}%`);
+
     gsap.to(card, {
       rotateY: nx * 12,
       rotateX: -ny * 10,
@@ -300,6 +307,7 @@ export function LeclercLifeChapter({ onModalToggle }) {
 
   const handleCardLeave = (e) => {
     if (isMobileViewport()) return;
+    e.currentTarget.classList.remove('is-hover');
     gsap.to(e.currentTarget, {
       rotateY: 0,
       rotateX: 0,
@@ -390,11 +398,12 @@ export function LeclercLifeChapter({ onModalToggle }) {
             <button
               key={card.id}
               type="button"
-              className={`life-card life-card--${idx + 1}`}
+              className={`life-card life-card--${idx + 1} t-learn t-focus-ring`}
               onClick={() => setActiveCard(card)}
               onPointerMove={handleCardMove}
               onPointerLeave={handleCardLeave}
             >
+              <div className="t-tilt-glare" aria-hidden="true" />
               <div className="life-card__media">
                 <img
                   src={card.image}
@@ -406,7 +415,9 @@ export function LeclercLifeChapter({ onModalToggle }) {
               </div>
               <div className="life-card__head">
                 <span className="life-card__title">{card.title}</span>
-                <ArrowRightIcon />
+                <span className="t-learn-chevron" aria-hidden="true">
+                  <ArrowRightIcon />
+                </span>
               </div>
               <p className="life-card__summary">{card.summary}</p>
             </button>

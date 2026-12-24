@@ -4,7 +4,7 @@ import { SkewButton } from './SkewButton.jsx';
 
 export function PrivacyPage({ onNavigate }) {
   return (
-    <main className="legal-page">
+    <main className="legal-page t-page-enter">
       <div className="legal-page__inner">
         <div className="eyebrow">
           <span className="eyebrow__mark" aria-hidden="true" />
@@ -70,7 +70,7 @@ export function PrivacyPage({ onNavigate }) {
 
 export function TermsPage({ onNavigate }) {
   return (
-    <main className="legal-page">
+    <main className="legal-page t-page-enter">
       <div className="legal-page__inner">
         <div className="eyebrow">
           <span className="eyebrow__mark" aria-hidden="true" />
@@ -121,7 +121,7 @@ export function TermsPage({ onNavigate }) {
 
 export function NotFoundPage({ onNavigate }) {
   return (
-    <main className="notfound-page">
+    <main className="notfound-page t-page-enter">
       <div className="notfound-page__inner">
         <span className="notfound-code">404</span>
         <h1 className="section-heading" style={{ color: 'var(--white)' }}>

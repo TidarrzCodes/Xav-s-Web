@@ -349,8 +349,22 @@ export function ContactSection() {
                 status === 'submitted' ? 'form-status--ok' : 'form-status--err'
               }`}
               role="status"
+              style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}
             >
-              {feedback}
+              {status === 'submitted' && (
+                <span className="t-success-check" data-state="in" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M5 13l4 4L19 7"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+              )}
+              <span>{feedback}</span>
             </div>
           )}
 

@@ -62,10 +62,10 @@ export function LeclercDriverChapter() {
 
         // Initial JS-only states (content stays fully visible if JS fails)
         gsap.set(cameraRigRef.current, {
-          scale: isDesktop ? 1.1 : 1.02,
-          xPercent: isDesktop ? 2 : 0,
-          yPercent: isDesktop ? 2 : 2,
-          transformOrigin: isDesktop ? '22% 38%' : '50% 42%',
+          scale: isDesktop ? 1.06 : 1.02,
+          xPercent: isDesktop ? 1.2 : 0,
+          yPercent: isDesktop ? 1.5 : 2,
+          transformOrigin: isDesktop ? '32% 40%' : '50% 42%',
         });
         if (openingLineRef.current) {
           gsap.set(openingLineRef.current, { scaleX: 0, transformOrigin: 'left center' });
@@ -141,9 +141,9 @@ export function LeclercDriverChapter() {
         tl.to(
           cameraRigRef.current,
           {
-            xPercent: isDesktop ? 1.5 : 0,
-            yPercent: isDesktop ? 1.5 : 1,
-            scale: isDesktop ? 1.1 : 1.02,
+            xPercent: isDesktop ? 1.0 : 0,
+            yPercent: isDesktop ? 1.0 : 1,
+            scale: isDesktop ? 1.06 : 1.02,
             duration: 0.25,
             ease: 'power2.inOut',
           },
@@ -154,9 +154,9 @@ export function LeclercDriverChapter() {
         tl.to(
           cameraRigRef.current,
           {
-            xPercent: isDesktop ? -3.2 : 0,
-            yPercent: isDesktop ? -2.2 : -2,
-            scale: isDesktop ? 1.13 : 1.03,
+            xPercent: isDesktop ? -1.4 : 0,
+            yPercent: isDesktop ? -1.5 : -2,
+            scale: isDesktop ? 1.07 : 1.03,
             duration: 0.3,
             ease: 'power2.inOut',
           },
@@ -201,9 +201,9 @@ export function LeclercDriverChapter() {
         tl.to(
           cameraRigRef.current,
           {
-            xPercent: isDesktop ? 2.2 : 0,
-            yPercent: isDesktop ? -2 : -1,
-            scale: isDesktop ? 1.09 : 1.01,
+            xPercent: isDesktop ? 1.2 : 0,
+            yPercent: isDesktop ? -1.2 : -1,
+            scale: isDesktop ? 1.05 : 1.01,
             duration: 0.25,
             ease: 'power2.inOut',
           },
@@ -251,13 +251,12 @@ export function LeclercDriverChapter() {
       const panels = Array.from(telemetryRef.current.querySelectorAll('.info-panel'));
       const [panelGeneral, panelStats, panelRacing] = panels;
       const helmetViewport = panelRacing?.querySelector('.helmet-carousel__viewport');
-      const helmetImg = helmetImgRef.current;
 
       // JS-only initial states
       gsap.set(telemetryRigRef.current, {
-        scale: 1.07,
-        xPercent: 2.5,
-        yPercent: 1.5,
+        scale: 1.03,
+        xPercent: 1.2,
+        yPercent: 1.0,
         transformOrigin: '50% 48%',
       });
 
@@ -273,10 +272,7 @@ export function LeclercDriverChapter() {
       });
 
       if (helmetViewport) {
-        gsap.set(helmetViewport, { clipPath: 'inset(100% 0% 0% 0%)' });
-      }
-      if (helmetImg) {
-        gsap.set(helmetImg, { scale: 1.15 });
+        gsap.set(helmetViewport, { clipPath: 'inset(100% 0% 0% 0%)', opacity: 0.2 });
       }
 
       const telTl = gsap.timeline({
@@ -302,7 +298,7 @@ export function LeclercDriverChapter() {
       // SHOT 2 - Camera glides center to Stats (0.28 -> 0.56)
       telTl.to(
         telemetryRigRef.current,
-        { xPercent: 0, yPercent: 0, scale: 1.08, duration: 0.28, ease: 'power2.inOut' },
+        { xPercent: 0, yPercent: 0, scale: 1.035, duration: 0.28, ease: 'power2.inOut' },
         0.26
       );
       if (panelStats) {
@@ -317,7 +313,7 @@ export function LeclercDriverChapter() {
       // SHOT 3 - Camera glides right to Racing Infos & Helmet Photo Reveal (0.56 -> 0.82)
       telTl.to(
         telemetryRigRef.current,
-        { xPercent: -2.5, yPercent: -1.5, scale: 1.07, duration: 0.26, ease: 'power2.inOut' },
+        { xPercent: -1.2, yPercent: -0.8, scale: 1.025, duration: 0.26, ease: 'power2.inOut' },
         0.54
       );
       if (panelRacing) {
@@ -330,10 +326,11 @@ export function LeclercDriverChapter() {
           telTl.to(items, { opacity: 1, y: 0, stagger: 0.04, duration: 0.2, ease: 'power2.out' }, 0.58);
         }
         if (helmetViewport) {
-          telTl.to(helmetViewport, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.24, ease: 'power2.inOut' }, 0.58);
-        }
-        if (helmetImg) {
-          telTl.to(helmetImg, { scale: 1, duration: 0.28, ease: 'power2.out' }, 0.6);
+          telTl.to(
+            helmetViewport,
+            { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, duration: 0.24, ease: 'power2.inOut' },
+            0.58
+          );
         }
       }
 
@@ -354,7 +351,6 @@ export function LeclercDriverChapter() {
           '.info-panel__title, .info-row, .stat-item, .helmet-carousel__bar, .driver-number-block'
         );
         const helmetViewport = panel.querySelector('.helmet-carousel__viewport');
-        const helmetImg = panel.querySelector('.helmet-carousel__viewport img');
 
         if (rule) {
           gsap.fromTo(
@@ -383,22 +379,12 @@ export function LeclercDriverChapter() {
         if (helmetViewport) {
           gsap.fromTo(
             helmetViewport,
-            { clipPath: 'inset(100% 0% 0% 0%)' },
+            { clipPath: 'inset(100% 0% 0% 0%)', opacity: 0.2 },
             {
               clipPath: 'inset(0% 0% 0% 0%)',
+              opacity: 1,
               ease: 'power2.inOut',
               scrollTrigger: { trigger: helmetViewport, start: 'top 92%', end: 'top 48%', scrub: 0.75 },
-            }
-          );
-        }
-        if (helmetImg) {
-          gsap.fromTo(
-            helmetImg,
-            { scale: 1.15 },
-            {
-              scale: 1,
-              ease: 'power2.out',
-              scrollTrigger: { trigger: helmetViewport || panel, start: 'top 92%', end: 'top 36%', scrub: 0.8 },
             }
           );
         }
@@ -427,7 +413,8 @@ export function LeclercDriverChapter() {
       }
     }, sectionRef);
 
-    // Refresh ScrollTrigger after fonts and portrait image finish loading
+    // Refresh ScrollTrigger after fonts, portrait image, and lazy helmet image finish loading
+    const helmetImgEl = helmetImgRef.current;
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(handleRefresh);
     }
@@ -438,11 +425,21 @@ export function LeclercDriverChapter() {
         portraitImg.addEventListener('load', handleRefresh, { once: true });
       }
     }
+    if (helmetImgEl) {
+      if (helmetImgEl.complete) {
+        handleRefresh();
+      } else {
+        helmetImgEl.addEventListener('load', handleRefresh, { once: true });
+      }
+    }
 
     return () => {
       cancelled = true;
       if (portraitImg) {
         portraitImg.removeEventListener('load', handleRefresh);
+      }
+      if (helmetImgEl) {
+        helmetImgEl.removeEventListener('load', handleRefresh);
       }
       mm.revert();
       telemetryMm.revert();
@@ -453,7 +450,9 @@ export function LeclercDriverChapter() {
   const changeHelmet = (dir) => {
     const nextIdx = (helmetIdx + dir + HELMETS.length) % HELMETS.length;
     setHelmetIdx(nextIdx);
+    if (prefersReducedMotion()) return;
     if (helmetImgRef.current) {
+      gsap.killTweensOf(helmetImgRef.current);
       gsap.fromTo(
         helmetImgRef.current,
         { rotateY: dir * 65, scale: 0.86, opacity: 0.25, transformPerspective: 850 },
@@ -461,6 +460,7 @@ export function LeclercDriverChapter() {
       );
     }
     if (helmetCaptionRef.current) {
+      gsap.killTweensOf(helmetCaptionRef.current);
       gsap.to(helmetCaptionRef.current, {
         duration: 0.5,
         scrambleText: { text: HELMETS[nextIdx].label, chars: 'ESWSR17XD', speed: 0.5 },

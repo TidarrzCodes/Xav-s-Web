@@ -228,13 +228,16 @@ export function LeclercBeginningsMotorsport() {
   const cycleResult = (dir) => {
     const nextIdx = (resultIdx + dir + PODIUM_ONLY.length) % PODIUM_ONLY.length;
     setResultIdx(nextIdx);
+    if (prefersReducedMotion()) return;
     if (folderRoundRef.current) {
+      gsap.killTweensOf(folderRoundRef.current);
       gsap.to(folderRoundRef.current, {
         duration: 0.45,
         scrambleText: { text: PODIUM_ONLY[nextIdx].title, chars: '0123456789R', speed: 0.55 },
       });
     }
     if (folderImgRef.current) {
+      gsap.killTweensOf(folderImgRef.current);
       gsap.fromTo(
         folderImgRef.current,
         { rotateY: dir * 65, scale: 0.86, opacity: 0.25, transformPerspective: 850 },
@@ -242,6 +245,7 @@ export function LeclercBeginningsMotorsport() {
       );
     }
     if (folderListRef.current) {
+      gsap.killTweensOf(folderListRef.current.children);
       gsap.fromTo(
         folderListRef.current.children,
         { opacity: 0, y: 10 },
@@ -318,7 +322,7 @@ export function LeclercBeginningsMotorsport() {
                       <div className="carousel-controls">
                         <button
                           type="button"
-                          className="icon-square-btn"
+                          className="icon-square-btn t-press t-press--icon t-focus-ring"
                           aria-label="Previous podium round"
                           onClick={() => cycleResult(-1)}
                         >
@@ -326,7 +330,7 @@ export function LeclercBeginningsMotorsport() {
                         </button>
                         <button
                           type="button"
-                          className="icon-square-btn"
+                          className="icon-square-btn t-press t-press--icon t-focus-ring"
                           aria-label="Next podium round"
                           onClick={() => cycleResult(1)}
                         >

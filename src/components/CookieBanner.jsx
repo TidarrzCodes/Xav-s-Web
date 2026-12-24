@@ -4,6 +4,7 @@ import { SkewButton } from './SkewButton.jsx';
 
 export function CookieBanner({ onNavigate }) {
   const [visible, setVisible] = useState(false);
+  const [closing, setClosing] = useState(false);
 
   useEffect(() => {
     if (!getConsentChoice()) {
@@ -14,17 +15,22 @@ export function CookieBanner({ onNavigate }) {
   if (!visible) return null;
 
   const handleChoice = (choice) => {
+    if (closing) return;
     setConsentChoice(choice);
     window.dispatchEvent(new Event('xd-consent-changed'));
-    setVisible(false);
     if (choice === 'accepted') {
       trackEvent('consent_accepted');
     }
+    setClosing(true);
+    setTimeout(() => {
+      setVisible(false);
+      setClosing(false);
+    }, 160);
   };
 
   return (
     <aside
-      className="cookie-banner"
+      className={`cookie-banner t-toast ${closing ? 'is-closing' : ''}`}
       role="region"
       aria-label="Cookie preferences"
     >
