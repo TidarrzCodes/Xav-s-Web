@@ -274,5 +274,6 @@ export const FOOTER_LINKS = {
   legal: [
     { label: 'Privacy Policy', href: '/privacy' },
     { label: 'Terms & Conditions', href: '/terms' },
+    { label: 'Driver Admin', href: '/admin' },
   ],
 };

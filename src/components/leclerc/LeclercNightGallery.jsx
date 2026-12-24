@@ -1,61 +1,22 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useSiteContent } from '../../context/SiteContentContext.jsx';
 import { gsap, registerGsapPlugins } from '../../lib/gsapSetup.js';
 import { MOTION, prefersReducedMotion } from '../../config/motionConfig.js';
 
-const GALLERY_SHOTS = [
-  {
-    id: 'r15',
-    caption: 'Round 15 - Barcode Gokart (Q P2 / R P2)',
-    image: '/images/xav-06.jpg',
-    alt: 'Xavier Dickinson carving through the corner during Barcode Gokart SWS competition',
-    driftX: -54,
-    driftY: -10,
-    yaw: 26,
-    roll: -5,
-  },
-  {
-    id: 'r17',
-    caption: 'Round 17 - Barcode Gokart (Q P4 / R P3)',
-    image: '/images/xav-17.jpg',
-    alt: 'Xavier Dickinson leading rival karts down the straight at ESWS Senior Round 17',
-    driftX: 54,
-    driftY: 8,
-    yaw: -26,
-    roll: 5,
-  },
-  {
-    id: 'r20',
-    caption: 'Round 20 - Barcode Gokart (Q P6 / R P3)',
-    image: '/images/xav-16.jpg',
-    alt: 'High-speed panning shot of Xavier Dickinson exiting the bend during Barcode ESWS Round 19 and 20',
-    driftX: -52,
-    driftY: 12,
-    yaw: 24,
-    roll: -4,
-  },
-  {
-    id: 'r13',
-    caption: 'ESWS Senior R13 - Night Circuit Traffic',
-    image: '/images/xav-08.jpg',
-    alt: 'Spectators gathered behind the barriers as Xavier Dickinson races during ESWS Senior Round 13',
-    driftX: 52,
-    driftY: -8,
-    yaw: -24,
-    roll: 4,
-  },
-  {
-    id: 'paddock',
-    caption: 'Paddock & Fellow Drivers - Barcode Gokart',
-    image: '/images/xav-12.jpg',
-    alt: 'Xavier Dickinson smiling arm in arm with two fellow karters after the race',
-    driftX: -46,
-    driftY: 6,
-    yaw: 20,
-    roll: -3,
-  },
+const MOTION_PRESETS = [
+  { driftX: -54, driftY: -10, yaw: 26, roll: -5 },
+  { driftX: 54, driftY: 8, yaw: -26, roll: 5 },
+  { driftX: -52, driftY: 12, yaw: 24, roll: -4 },
+  { driftX: 52, driftY: -8, yaw: -24, roll: 4 },
+  { driftX: -46, driftY: 6, yaw: 20, roll: -3 },
 ];
 
 export function LeclercNightGallery() {
+  const { galleryPhotos } = useSiteContent();
+  const GALLERY_SHOTS = (galleryPhotos || []).map((shot, idx) => ({
+    ...MOTION_PRESETS[idx % MOTION_PRESETS.length],
+    ...shot,
+  }));
   const runwayRef = useRef(null);
   const stageRef = useRef(null);
   const bgTypeRef = useRef(null);
@@ -221,7 +182,7 @@ export function LeclercNightGallery() {
     );
 
     return () => mm.revert();
-  }, []);
+  }, [GALLERY_SHOTS.length]);
 
   return (
     <section
@@ -264,7 +225,7 @@ export function LeclercNightGallery() {
           <div ref={captionBarRef} className="lc-night__caption-bar" aria-live="polite">
             <span className="lc-night__arrow" aria-hidden="true">&gt;</span>
             <span className="lc-night__caption-text">
-              {GALLERY_SHOTS[activeCaptionIdx].caption}
+              {(GALLERY_SHOTS[activeCaptionIdx] || GALLERY_SHOTS[0] || {}).caption || ''}
             </span>
           </div>
 

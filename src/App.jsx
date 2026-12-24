@@ -17,6 +17,7 @@ import { SkewButton } from './components/SkewButton.jsx';
 import { CookieBanner } from './components/CookieBanner.jsx';
 import { ContactSection } from './components/ContactSection.jsx';
 import { PrivacyPage, TermsPage, NotFoundPage } from './components/LegalPages.jsx';
+import { AdminPage } from './components/AdminPage.jsx';
 import { PlusIcon, ChevronDownIcon } from './components/Icons.jsx';
 
 import { LeclercPreloader } from './components/leclerc/LeclercPreloader.jsx';
@@ -490,6 +491,8 @@ export default function App() {
         <PrivacyPage onNavigate={navigate} />
       ) : route === '/terms' ? (
         <TermsPage onNavigate={navigate} />
+      ) : route === '/admin' ? (
+        <AdminPage onNavigate={navigate} />
       ) : !isHome ? (
         <NotFoundPage onNavigate={navigate} />
       ) : (

@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { CHAPTER_01, DRIVER, HELMETS } from '../../data/siteData.js';
+import { useSiteContent } from '../../context/SiteContentContext.jsx';
 import { gsap, ScrollTrigger, SplitText, registerGsapPlugins } from '../../lib/gsapSetup.js';
 import { prefersReducedMotion } from '../../config/motionConfig.js';
 import { ArrowLeftIcon, ArrowRightIcon } from '../Icons.jsx';
 
 export function LeclercDriverChapter() {
+  const { stats } = useSiteContent();
   const sectionRef = useRef(null);
   const runwayRef = useRef(null);
   const cameraRigRef = useRef(null);
@@ -551,7 +553,7 @@ export function LeclercDriverChapter() {
           <span className="info-panel__rule" aria-hidden="true" />
           <h2 className="info-panel__title">Stats</h2>
           <div className="stats-grid">
-            {DRIVER.stats.map((stat) => (
+            {stats.map((stat) => (
               <div className="stat-item" key={stat.label}>
                 <span
                   className="stat-item__value"

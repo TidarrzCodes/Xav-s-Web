@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { PODIUM_SHOWCASE } from '../../data/siteData.js';
+import { useSiteContent } from '../../context/SiteContentContext.jsx';
 import { gsap, SplitText, registerGsapPlugins } from '../../lib/gsapSetup.js';
 import { MOTION, isMobileViewport, prefersReducedMotion } from '../../config/motionConfig.js';
 import { ArrowLeftIcon, ArrowRightIcon } from '../Icons.jsx';
 
-const PODIUM_ONLY = PODIUM_SHOWCASE.slice(0, 3);
-
 export function LeclercBeginningsMotorsport() {
+  const { podiums } = useSiteContent();
+  const podiumList = podiums && podiums.length ? podiums : [];
   const wrapperRef = useRef(null);
   const introStageRef = useRef(null);
   const ch2PhotoRef = useRef(null);
@@ -225,15 +225,18 @@ export function LeclercBeginningsMotorsport() {
     };
   }, []);
 
+  const safeIdx = podiumList.length ? resultIdx % podiumList.length : 0;
+
   const cycleResult = (dir) => {
-    const nextIdx = (resultIdx + dir + PODIUM_ONLY.length) % PODIUM_ONLY.length;
+    if (!podiumList.length) return;
+    const nextIdx = (safeIdx + dir + podiumList.length) % podiumList.length;
     setResultIdx(nextIdx);
     if (prefersReducedMotion()) return;
     if (folderRoundRef.current) {
       gsap.killTweensOf(folderRoundRef.current);
       gsap.to(folderRoundRef.current, {
         duration: 0.45,
-        scrambleText: { text: PODIUM_ONLY[nextIdx].title, chars: '0123456789R', speed: 0.55 },
+        scrambleText: { text: podiumList[nextIdx].title, chars: '0123456789R', speed: 0.55 },
       });
     }
     if (folderImgRef.current) {
@@ -254,7 +257,7 @@ export function LeclercBeginningsMotorsport() {
     }
   };
 
-  const current = PODIUM_ONLY[resultIdx];
+  const current = podiumList[safeIdx] || {};
 
   return (
     <section id="chapter-02" ref={wrapperRef} className="lc-ch23-wrapper" data-theme="light">
